@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorDash | Premium Food Delivery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <i class="ri-restaurant-2-fill"></i> FlavorDash
+            </a>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li class="nav__item"><a href="#menu" class="nav__link">Menu</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    
+                <div class="nav__close" id="nav-close"><i class="ri-close-line"></i></div>
+            </div>
+
+            <div class="nav__btns">
+                <i class="ri-moon-line change-theme" id="theme-button"></i>
+                
+                <div class="nav__cart" id="cart-btn">
+                    <i class="ri-shopping-bag-line"></i>
+                    <span class="cart__count" id="cart-count">0</span>
+                </div>
+
+                <div class="nav__toggle" id="nav-toggle">
+                    <i class="ri-menu-line"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="home section" id="home">
+            <div class="home__container container grid">
+                <div class="home__data">
+                    <h1 class="home__title">Delicious Food <br> Delivered To You</h1>
+                    <p class="home__description">
+                        Authentic flavors, fresh ingredients, and hot delivery. 
+                        <span id="greeting-msg"></span>
+                    </p>
+                    <a href="#menu" class="button">Order Now</a>
+                </div>
+                <div class="home__img">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Delicious Food">
+                </div>
+            </div>
+        </section>
+
+        <section class="menu section" id="menu">
+            <h2 class="section__title">Our Menu</h2>
+            
+            <div class="menu__filters container">
+                <div class="filter__btns">
+                    <button class="filter-btn active-filter" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="veg">Veg</button>
+                    <button class="filter-btn" data-filter="non-veg">Non-Veg</button>
+                    <button class="filter-btn" data-filter="dessert">Desserts</button>
+                </div>
+                <div class="search__box">
+                    <input type="text" id="search-input" placeholder="Search cravings...">
+                    <i class="ri-search-line"></i>
+                </div>
+            </div>
+
+            <div class="menu__container container grid" id="menu-container">
+                </div>
+        </section>
+        
+        <section class="about section" id="about">
+            <div class="about__container container grid">
+                <div class="about__data">
+                    <h2 class="section__title about__title">Why Choose Us?</h2>
+                    <p class="about__description">We prioritize hygiene, speed, and taste. Our 4.8-star rating speaks for itself.</p>
+                    <div class="about__details">
+                        <p><i class="ri-checkbox-circle-line"></i> Fresh Ingredients</p>
+                        <p><i class="ri-checkbox-circle-line"></i> 30 Min Delivery</p>
+                        <p><i class="ri-checkbox-circle-line"></i> 24/7 Support</p>
+                    </div>
+                </div>
+                <div class="about__img">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Chef">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="cart" id="cart-sidebar">
+        <div class="cart__header">
+            <h3 class="cart__title">Your Cart</h3>
+            <i class="ri-close-line cart__close" id="cart-close"></i>
+        </div>
+        
+        <div class="cart__items" id="cart-items">
+            <div class="empty-cart-msg">Your cart is empty!</div>
+        </div>
+
+        <div class="cart__footer">
+            <div class="cart__total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+            </div>
+            <button class="button checkout-btn" id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <div class="modal" id="order-modal">
+        <div class="modal__content">
+            <div class="modal__status">
+                <div class="loader"></div>
+                <h3 id="order-status-text">Processing Payment...</h3>
+            </div>
+            <div class="modal__success hidden">
+                <i class="ri-check-line success-icon"></i>
+                <h3>Order Placed!</h3>
+                <p>Track ID: #<span id="order-id"></span></p>
+                <p>Estimated Delivery: 30 mins</p>
+                <button class="button" id="close-modal">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <footer class="footer section">
+        <div class="footer__container container grid">
+            <div class="footer__content">
+                <a href="#" class="footer__logo">FlavorDash</a>
+                <p class="footer__description">Best food in town, <br> delivered to your door.</p>
+            </div>
+            <div class="footer__content">
+                <h3 class="footer__title">Contact</h3>
+                <ul class="footer__links">
+                    <li>123 Food Street, City</li>
+                    <li>support@flavordash.com</li>
+                    <li>+1 234 567 890</li>
+                </ul>
+            </div>
+            <div class="footer__social">
+                <a href="#" class="footer__social-link"><i class="ri-facebook-fill"></i></a>
+                <a href="#" class="footer__social-link"><i class="ri-instagram-line"></i></a>
+                <a href="#" class="footer__social-link"><i class="ri-twitter-line"></i></a>
+            </div>
+        </div>
+        <p class="footer__copy">&#169; 2024 FlavorDash. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
